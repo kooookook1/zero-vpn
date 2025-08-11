@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero VPN - خدمة VPN آمنة وسريعة</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>Zero VPN</h1>
+                <p>خدمة VPN آمنة وموثوقة</p>
+            </div>
+            <div class="status-bar">
+                <div class="ip-info">
+                    <span class="label">عنوان IP الحالي:</span>
+                    <span id="current-ip" class="ip-address">جاري التحميل...</span>
+                </div>
+                <div class="location-info">
+                    <span class="label">الموقع:</span>
+                    <span id="current-location" class="location">جاري التحديد...</span>
+                </div>
+                <div class="connection-status" id="connection-status">
+                    <span class="status-indicator" id="status-indicator"></span>
+                    <span id="status-text">غير متصل</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="connection-panel">
+                <button id="connect-btn" class="connect-button" disabled>
+                    <span class="button-icon">🔒</span>
+                    <span class="button-text">اتصل الآن</span>
+                </button>
+                
+                <div class="selected-server" id="selected-server" style="display: none;">
+                    <h3>الخادم المحدد:</h3>
+                    <div class="server-details">
+                        <span id="selected-country"></span>
+                        <span id="selected-city"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="servers-section">
+                <h2>اختر خادم VPN</h2>
+                <div class="server-filters">
+                    <input type="text" id="search-input" placeholder="ابحث عن دولة أو مدينة..." class="search-box">
+                    <button id="refresh-servers" class="refresh-btn">🔄 تحديث الخوادم</button>
+                    <button id="security-check-btn" class="security-btn">🛡️ فحص الأمان</button>
+                </div>
+                
+                <div id="servers-list" class="servers-grid">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>حماية كاملة</h3>
+                    <p>تشفير قوي لحماية بياناتك</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>سرعة فائقة</h3>
+                    <p>خوادم سريعة في جميع أنحاء العالم</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🌍</div>
+                    <h3>تغطية عالمية</h3>
+                    <p>خوادم في أكثر من 12 دولة</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔐</div>
+                    <h3>خصوصية مطلقة</h3>
+                    <p>لا نحتفظ بأي سجلات لنشاطك</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Zero VPN - جميع الحقوق محفوظة</p>
+            <p>تم التطوير بواسطة Zero VPN Team</p>
+        </footer>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loader"></div>
+        <p id="loading-message">جاري الاتصال...</p>
+    </div>
+
+    <!-- قسم فحص الأمان -->
+    <div id="security-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>فحص الأمان الشامل</h2>
+            <div id="security-results">
+                <div class="security-check-item">
+                    <span class="check-icon" id="ip-check-icon">⏳</span>
+                    <span class="check-label">التحقق من تغيير IP</span>
+                    <span class="check-status" id="ip-check-status">جاري الفحص...</span>
+                </div>
+                <div class="security-check-item">
+                    <span class="check-icon" id="dns-check-icon">⏳</span>
+                    <span class="check-label">فحص تسرب DNS</span>
+                    <span class="check-status" id="dns-check-status">جاري الفحص...</span>
+                </div>
+                <div class="security-check-item">
+                    <span class="check-icon" id="webrtc-check-icon">⏳</span>
+                    <span class="check-label">فحص تسرب WebRTC</span>
+                    <span class="check-status" id="webrtc-check-status">جاري الفحص...</span>
+                </div>
+                <div class="security-check-item">
+                    <span class="check-icon" id="encryption-check-icon">⏳</span>
+                    <span class="check-label">التشفير</span>
+                    <span class="check-status" id="encryption-check-status">جاري الفحص...</span>
+                </div>
+            </div>
+            <div class="security-score" id="security-score" style="display: none;">
+                <h3>نقاط الأمان</h3>
+                <div class="score-circle">
+                    <span id="score-percentage">0%</span>
+                </div>
+                <p id="score-rating">التقييم: --</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="security.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
